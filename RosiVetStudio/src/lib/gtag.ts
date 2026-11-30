@@ -17,6 +17,8 @@ export function trackContactConversion() {
   window.gtag =
     window.gtag ||
     function gtag() {
+      // Google's tag reads the Arguments object, not a rest array.
+      // eslint-disable-next-line prefer-rest-params
       window.dataLayer?.push(arguments);
     };
 
